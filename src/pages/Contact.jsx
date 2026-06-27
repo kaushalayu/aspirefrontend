@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import './Contact.css'
 
+const API = import.meta.env.VITE_API_URL || '/api'
+
 export default function Contact() {
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', service: 'Web Development', details: '' })
 
@@ -10,7 +12,7 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(API + '/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form)
